@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Classifier</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Image Classification Demo</h1>
+    <p>Upload an image to get the predicted class and confidence.</p>
+  </header>
+
+  <main class="container">
+    {% if load_error %}
+      <div class="alert alert-error">
+        <strong>Model Load Error:</strong> {{ load_error }}
+      </div>
+    {% endif %}
+
+    <section class="card">
+      <h2>Upload Image</h2>
+      <form id="upload-form">
+        <div class="file-input">
+          <input type="file" id="image" name="image" accept="image/*" required />
+        </div>
+        <div id="preview" class="preview hidden">
+          <img id="preview-img" alt="Preview" />
+        </div>
+        <button type="submit" class="btn">Predict</button>
+      </form>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>Prediction Results</h2>
+      <div class="result-top">
+        <div class="predicted">
+          <div class="label">Predicted Class</div>
+          <div id="predicted-class" class="value">—</div>
+        </div>
+        <div class="confidence">
+          <div class="label">Confidence</div>
+          <div id="confidence" class="value">—</div>
+        </div>
+      </div>
+
+      <div class="probs">
+        <h3>All Class Probabilities</h3>
+        <div id="probs-list" class="probs-list"></div>
+      </div>
+    </section>
+
+    {% if metadata and metadata.model_type %}
+    <section class="card meta">
+      <h2>Model Info</h2>
+      <ul>
+        <li><strong>Type:</strong> {{ metadata.model_type }}</li>
+        <li><strong>Classes:</strong> {{ classes|length }}</li>
+        {% if metadata.final_accuracy %}
+          <li><strong>Val Acc:</strong> {{ '%.2f'|format(metadata.final_accuracy * 100) }}%</li>
+        {% endif %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+
+  <footer class="footer">Made with Flask</footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

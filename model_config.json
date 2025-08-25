@@ -1,0 +1,18 @@
+{
+  "img_size": 128,
+  "classes": [
+    "Car",
+    "Cat",
+    "Dog",
+    "Person",
+    "Tree"
+  ],
+  "preprocessing": {
+    "resize": [
+      128,
+      128
+    ],
+    "normalize": "divide_by_255",
+    "color_mode": "RGB"
+  }
+}

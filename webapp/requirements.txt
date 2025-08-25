@@ -1,0 +1,8 @@
+flask>=3.0.0
+# Use standalone Keras 3 with TensorFlow backend for Keras
+keras>=3.3.0,<4
+# TensorFlow serves as backend for Keras 3
+tensorflow==2.15.1
+pillow>=10.0.0
+numpy>=1.24.0,<2.0.0
+scikit-learn>=1.3.0
